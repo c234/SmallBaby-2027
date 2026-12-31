@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="我們的 2027">
-<meta property="og:description" content="有一封跨年的信要給你。">
+<meta property="og:description" content="有一封跨年的信要給妳。">
 <meta name="theme-color" content="#123c46">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123c46'/%3E%3Cg stroke='%23ff7d69' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16 5v6M16 21v6M5 16h6M21 16h6M8 8l4 4M20 20l4 4M24 8l-4 4M12 20l-4 4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,13 +77,13 @@ button{font:inherit;cursor:pointer;border:0}
 </header>
 <main id="gift" hidden>
 <section class="band" id="letter"><div class="in">
-  <h2>有一封信要給你</h2>
+  <h2>有一封信要給妳</h2>
   <button class="env" id="env" aria-label="拆開信封"><svg viewBox="0 0 420 260"><path fill="#e9a99c" d="M10 20h400v230H10z"/><path fill="#fffaf8" d="M34 6h352v150H34z"/><path fill="#f7c3b8" d="M10 20l200 130L10 250z"/><path fill="#f0b3a7" d="M410 20L210 150l200 100z"/><path fill="#fbd0c6" d="M10 250l200-130 200 130z"/><circle cx="210" cy="150" r="30" fill="#c93c29"/><path fill="#fff" d="M210 167c-24-16-17-31-8-31 5 0 8 5 8 5s3-5 8-5c9 0 16 15-8 31z"/></svg>
     <span>點一下，拆開信</span></button>
   <article class="paper" id="paper" hidden tabindex="-1"></article>
 </div></section>
-<section class="band" id="goals"><div class="in"><h2>新的一年，想跟你一起</h2><ul id="gl"></ul></div></section>
-<section class="band" id="words"><div class="in"><h2>還有想對你說的</h2><p id="note"></p></div>
+<section class="band" id="goals"><div class="in"><h2>新的一年，想跟妳一起</h2><ul id="gl"></ul></div></section>
+<section class="band" id="words"><div class="in"><h2>還有想對妳說的</h2><p id="note"></p></div>
   <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle cx="600" cy="170" r="74" fill="#fff6ea"/>
     <path fill="#c77f80" d="M0 170Q90 70 190 120T400 175H0ZM1200 150Q1100 60 1000 125T810 175H1200Z"/>
@@ -112,13 +112,13 @@ const day=(d=now())=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate
 // ↓↓↓ 要改內容就改這裡 ↓↓↓
 const LETTER=`終於在2026年正式跟妳在一起了！！
 
-我知道我很直男 常常不能get到你想要的 你也很常受不了我講的話 我都有記下來需要調整的東東ㄛ 不用擔心
+我知道我很直男 常常不能get到妳想要的 妳也很常受不了我講的話 我都有記下來需要調整的東東ㄛ 不用擔心
 
 2026年我們真的大吵過好幾次 也確定了我們未來要的方向跟方式 明年希望可以好好的ㄛ 不管是溝通、相處什麼的。
 
-很拍謝要讓你教我怎麼愛妳 我會努力好好學的
+很拍謝要讓妳教我怎麼愛妳 我會努力好好學的
 
-很拍謝我不能一直在你旁邊 但有事一定要跟我說（尤其是不要吵架就好像不愛了）
+很拍謝我不能一直在妳旁邊 但有事一定要跟我說（尤其是不要吵架就好像不愛了）
 
 最重要的是 有事情我們自己好好溝通就好 不能讓妳在別人那邊看起來很糟 我答應妳的事我會做到！
 
@@ -131,7 +131,7 @@ const GOALS=[
   "希望我們都越來越好",
   "好好保護我的小寶貝"
 ];
-const NOTE=`真的很謝謝你，讓你這麼辛苦。明年我會更成長的，總不能都靠你一個人努力。好好溝通，牽手往下走唄唄`;
+const NOTE=`真的很謝謝妳，讓妳這麼辛苦。明年我會更成長的，總不能都靠妳一個人努力。好好溝通，牽手往下走唄唄`;
 // ↑↑↑ 要改內容就改這裡 ↑↑↑
 $('paper').textContent=LETTER;$('note').textContent=NOTE;
 $('gl').replaceChildren(...GOALS.map(g=>{const l=document.createElement('li');l.textContent=g;return l}));
@@ -139,8 +139,8 @@ let was=null;
 function tick(){
   const n=now(),left=START-n,past=left<=0;
   if(past){
-    if(was!==true){$('gift').hidden=false;$('go').disabled=false;$('go').textContent='打開給你的信';$('title').textContent='新年快樂！';if(was===false){show(14)}}
-    const d=day()+1;$('sub').textContent=d<=DAYS?`今天是我們 ${YEAR} 的第 ${d} 天`:`${YEAR} 謝謝你一直都在`;$('count').hidden=true;
+    if(was!==true){$('gift').hidden=false;$('go').disabled=false;$('go').textContent='打開給妳的信';$('title').textContent='新年快樂！';if(was===false){show(14)}}
+    const d=day()+1;$('sub').textContent=d<=DAYS?`今天是我們 ${YEAR} 的第 ${d} 天`:`${YEAR} 謝謝妳一直都在`;$('count').hidden=true;
   }else{
     $('sub').textContent='離新的一年，還有';const s=Math.ceil(left/1e3);
     $('count').innerHTML=[[Math.floor(s/86400),'天'],[Math.floor(s/3600)%24,'時'],[Math.floor(s/60)%60,'分'],[s%60,'秒']].map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><span>${x[1]}</span></div>`).join('');
