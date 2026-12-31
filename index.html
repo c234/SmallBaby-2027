@@ -42,7 +42,8 @@ button{font:inherit;cursor:pointer;border:0}
 #letter h2{text-align:center}
 .env{display:block;width:min(420px,100%);margin:32px auto 0;padding:0;background:none;color:var(--ink)}
 .env svg{display:block;width:100%}
-.paper{max-width:720px;margin:32px auto 0;padding:clamp(24px,5vw,56px);background:#fffaf8;border-radius:4px;box-shadow:0 18px 0 -8px #efb9ae,0 30px 50px -24px #8b3f33;outline:0;font:400 clamp(18px,2.2vw,21px)/2 var(--hand);white-space:pre-wrap;overflow-wrap:anywhere}
+.paper{max-width:720px;margin:32px auto 0;padding:clamp(24px,5vw,56px);background:#fffaf8;border-radius:4px;box-shadow:0 18px 0 -8px #efb9ae,0 30px 50px -24px #8b3f33;outline:0;font:400 clamp(18px,2.2vw,21px)/1.8 var(--hand);overflow-wrap:anywhere}
+.paper p+p{margin-top:.45em}
 #goals ul{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
 #goals li{padding:clamp(18px,2.6vw,28px) 0;border-bottom:1px solid #c6d1d3;font:400 clamp(22px,3.2vw,32px)/1.5 var(--hand);overflow-wrap:anywhere}
 #words{position:relative;padding-bottom:clamp(230px,34vw,400px);background:linear-gradient(#ffd8d0,#ffb3a0 70%);overflow:hidden}
@@ -123,7 +124,7 @@ const GOALS=[
 ];
 const NOTE=`真的很謝謝妳，讓妳這麼辛苦。明年我會更成長的，總不能都靠妳一個人努力。好好溝通，牽手往下走唄唄`;
 // ↑↑↑ 要改內容就改這裡 ↑↑↑
-$('paper').textContent=LETTER;$('note').textContent=NOTE;
+$('paper').replaceChildren(...LETTER.split(/\n+/).map(t=>{const p=document.createElement('p');p.textContent=t;return p}));$('note').textContent=NOTE;
 $('gl').replaceChildren(...GOALS.map(g=>{const l=document.createElement('li');l.textContent=g;return l}));
 let was=null;
 function tick(){
