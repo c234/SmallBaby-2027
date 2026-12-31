@@ -36,6 +36,7 @@ button{font:inherit;cursor:pointer;border:0}
 #count b{display:block;font:700 clamp(36px,6vw,60px)/1 var(--hand)}
 #count span{font-size:14px}
 .hero .go{position:absolute;inset:auto 0 22px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding-inline:18px}
+.hero .go button:disabled{opacity:.85;cursor:default}
 .hero .go button{min-height:44px;padding:8px 24px;border-radius:10px;background:#fff;color:var(--ink);font-weight:700}
 #letter{background:var(--rose)}
 #letter h2{text-align:center}
@@ -47,6 +48,12 @@ button{font:inherit;cursor:pointer;border:0}
 #words{position:relative;padding-bottom:clamp(230px,34vw,400px);background:linear-gradient(#ffd8d0,#ffb3a0 70%);overflow:hidden}
 #words p{max-width:24em;margin-top:22px;font:400 clamp(21px,2.9vw,29px)/1.8 var(--hand);white-space:pre-wrap;overflow-wrap:anywhere}
 #words svg{position:absolute;left:0;bottom:0;width:100%;height:clamp(190px,30vw,360px)}
+#heart{position:relative;margin-top:-2px;background:#0b2a32;color:#fff;text-align:center}
+#heart canvas{display:block;width:min(620px,100%);aspect-ratio:1/.92;margin:22px auto 0}
+.eq{margin-top:14px;font:italic clamp(17px,2.6vw,25px)/1.6 Cambria,"Times New Roman",serif}
+.eq sup{font-size:.65em}.eq .root{border-top:1.5px solid;padding-top:1px}.eq b{color:var(--glow)}
+#heart label{display:block;margin-top:18px;font-size:18px;font-variant-numeric:tabular-nums}
+#a{display:block;width:min(420px,100%);height:44px;margin:0 auto;accent-color:var(--glow)}
 </style>
 </head>
 <body>
@@ -66,9 +73,9 @@ button{font:inherit;cursor:pointer;border:0}
     <p id="sub"></p>
     <div id="count" role="timer"></div>
   </div>
-  <div class="go"><button id="go">打開給你的信</button></div>
+  <div class="go"><button id="go" disabled>12:00 才能打開喔</button></div>
 </header>
-<main>
+<main id="gift" hidden>
 <section class="band" id="letter"><div class="in">
   <h2>有一封信要給你</h2>
   <button class="env" id="env" aria-label="拆開信封"><svg viewBox="0 0 420 260"><path fill="#e9a99c" d="M10 20h400v230H10z"/><path fill="#fffaf8" d="M34 6h352v150H34z"/><path fill="#f7c3b8" d="M10 20l200 130L10 250z"/><path fill="#f0b3a7" d="M410 20L210 150l200 100z"/><path fill="#fbd0c6" d="M10 250l200-130 200 130z"/><circle cx="210" cy="150" r="30" fill="#c93c29"/><path fill="#fff" d="M210 167c-24-16-17-31-8-31 5 0 8 5 8 5s3-5 8-5c9 0 16 15-8 31z"/></svg>
@@ -87,13 +94,20 @@ button{font:inherit;cursor:pointer;border:0}
     <g fill="#061c22"><circle cx="586" cy="246" r="11"/><path d="M568 312q-2-54 18-54t20 54z"/><circle cx="612" cy="250" r="10.5"/><path d="M596 312q0-50 17-50t20 50z"/></g>
   </svg>
 </section>
+<section class="band" id="heart"><div class="in">
+  <h2>最後，用方程式說一次</h2>
+  <canvas id="hc" role="img" aria-label="由方程式畫出來的愛心"></canvas>
+  <p class="eq">y = |x|<sup>2/3</sup> + 0.9 √<span class="root">3.3 − x²</span> · sin(<b>a</b>πx)</p>
+  <label for="a">a = <output id="av" for="a"></output></label>
+  <input id="a" type="range" min="0" max="20.27" step="0.01" value="20.27">
+</div></section>
 </main>
 <script>
 {
 const YEAR=2027,$=id=>document.getElementById(id);
 // 測試用：網址加 ?now=2026-12-31T23:59:50 可預覽跨年瞬間
 const q=new URLSearchParams(location.search).get('now'),off=q&&!isNaN(new Date(q))?new Date(q)-Date.now():0;
-const now=()=>new Date(Date.now()+off),START=new Date(YEAR,0,1),DAYS=Math.round((new Date(YEAR+1,0,1)-START)/864e5);
+const now=()=>new Date(Date.now()+off),START=new Date(YEAR+'-01-01T00:00:00+08:00'),DAYS=365;
 const day=(d=now())=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5);
 // ↓↓↓ 要改內容就改這裡 ↓↓↓
 const LETTER=`新年快樂！
@@ -119,7 +133,7 @@ let was=null;
 function tick(){
   const n=now(),left=START-n,past=left<=0;
   if(past){
-    if(was!==true){$('title').textContent='新年快樂！';if(was===false){show(14)}}
+    if(was!==true){$('gift').hidden=false;$('go').disabled=false;$('go').textContent='打開給你的信';$('title').textContent='新年快樂！';if(was===false){show(14)}}
     const d=day()+1;$('sub').textContent=d<=DAYS?`今天是我們 ${YEAR} 的第 ${d} 天`:`${YEAR} 謝謝你一直都在`;$('count').hidden=true;
   }else{
     $('sub').textContent='離新的一年，還有';const s=Math.ceil(left/1e3);
@@ -150,6 +164,23 @@ const any=()=>W>760?burst(W*(.46+Math.random()*.48),H*(.12+Math.random()*.34)):b
 function show(n){for(let i=0;i<n;i++)setTimeout(any,i*380)}
 c.onclick=e=>{const r=c.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)};
 const ro=new ResizeObserver(size);ro.observe(c);size();
+// ---- 方程式愛心 ----
+const h=$('hc'),hx=h.getContext('2d'),R=Math.sqrt(3.3);let hraf=0;
+function heart(){
+  const a=Number($('a').value),w=h.clientWidth,t=h.clientHeight,r=Math.min(2,devicePixelRatio||1),k=w/4.4,X=v=>w/2+v*k,Y=v=>t*.61-v*k;
+  $('av').textContent=a.toFixed(2);
+  if(h.width!==Math.round(w*r)||h.height!==Math.round(t*r)){h.width=Math.round(w*r);h.height=Math.round(t*r)}
+  hx.setTransform(r,0,0,r,0,0);hx.clearRect(0,0,w,t);hx.lineWidth=1;
+  for(let i=-8;i<=8;i++){hx.strokeStyle=i?'#1a434e':'#5b848d';hx.beginPath();hx.moveTo(X(i/2),0);hx.lineTo(X(i/2),t);hx.moveTo(0,Y(i/2));hx.lineTo(w,Y(i/2));hx.stroke()}
+  hx.fillStyle='#a9c5ca';hx.font='italic 16px Cambria,serif';hx.fillText('x',w-14,Y(0)-8);hx.fillText('y',X(0)+8,16);
+  hx.strokeStyle='#ff8d7a';hx.lineWidth=Math.max(1.6,w/260);hx.lineJoin='round';hx.beginPath();
+  for(let i=0;i<=2400;i++){const x=-R+2*R*i/2400;hx.lineTo(X(x),Y(Math.pow(Math.abs(x),2/3)+.9*Math.sqrt(Math.max(0,3.3-x*x))*Math.sin(a*Math.PI*x)))}
+  hx.stroke();
+}
+function grow(){const s=performance.now();const f=n=>{const p=Math.min(1,Math.max(0,(n-s)/7000));$('a').value=20.27*p;heart();hraf=p<1?requestAnimationFrame(f):0};hraf=requestAnimationFrame(f)}
+$('a').oninput=()=>{cancelAnimationFrame(hraf);heart()};
+const hro=new ResizeObserver(heart);hro.observe(h);
+if(!calm){const io=new IntersectionObserver(e=>{if(e.some(v=>v.isIntersecting)){io.disconnect();grow()}},{threshold:.5});io.observe(h)}
 tick();setInterval(tick,1000);
 $('go').onclick=()=>$('letter').scrollIntoView({behavior:calm?'auto':'smooth'});
 $('env').onclick=()=>{$('env').hidden=true;$('paper').hidden=false;$('paper').focus({preventScroll:true})};
