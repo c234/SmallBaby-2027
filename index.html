@@ -66,9 +66,9 @@ button{font:inherit;cursor:pointer;border:0}
     <p id="sub"></p>
     <div id="count" role="timer"></div>
   </div>
-  <div class="go"><button id="go"></button></div>
+  <div class="go"><button id="go">打開給你的信</button></div>
 </header>
-<main id="gift" hidden>
+<main>
 <section class="band" id="letter"><div class="in">
   <h2>有一封信要給你</h2>
   <button class="env" id="env" aria-label="拆開信封"><svg viewBox="0 0 420 260"><path fill="#e9a99c" d="M10 20h400v230H10z"/><path fill="#fffaf8" d="M34 6h352v150H34z"/><path fill="#f7c3b8" d="M10 20l200 130L10 250z"/><path fill="#f0b3a7" d="M410 20L210 150l200 100z"/><path fill="#fbd0c6" d="M10 250l200-130 200 130z"/><circle cx="210" cy="150" r="30" fill="#c93c29"/><path fill="#fff" d="M210 167c-24-16-17-31-8-31 5 0 8 5 8 5s3-5 8-5c9 0 16 15-8 31z"/></svg>
@@ -95,16 +95,26 @@ const YEAR=2027,$=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search).get('now'),off=q&&!isNaN(new Date(q))?new Date(q)-Date.now():0;
 const now=()=>new Date(Date.now()+off),START=new Date(YEAR,0,1),DAYS=Math.round((new Date(YEAR+1,0,1)-START)/864e5);
 const day=(d=now())=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5);
-// 內容只在連結的 # 後面，不在這個檔案裡
-function load(){
-  let d=null;
-  try{const b=atob(location.hash.slice(3).replace(/-/g,'+').replace(/_/g,'/'));if(location.hash.startsWith('#s='))d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt())))}catch{}
-  const ok=!!d&&Array.isArray(d.goals);
-  $('gift').hidden=!ok;$('go').textContent=ok?'打開給你的信':'請用收到的完整連結打開';$('go').disabled=!ok;
-  if(!ok)return;
-  $('paper').textContent=String(d.letter||'');$('note').textContent=String(d.note||'');
-  $('gl').replaceChildren(...d.goals.map(g=>{const l=document.createElement('li');l.textContent=String(g);return l}));
-}
+// ↓↓↓ 要改內容就改這裡 ↓↓↓
+const LETTER=`新年快樂！
+
+謝謝你陪我走過這一年。開心的日子因為有你更開心，累的日子也因為有你，沒有那麼難。
+
+新的一年，我想跟你一起慢慢變好。不用每天都很厲害，只要今天比昨天多努力一點點就好。你往前走的時候，我幫你加油；你想休息的時候，我陪你坐一下。
+
+所以我做了這個地方，放我想跟你一起完成的事，還有想對你說的話。
+
+2027，也請多多指教。`;
+const GOALS=[
+  "一起到處玩，體驗新地方（尤其是台東！！）",
+  "一起成長學習！！",
+  "希望我們都越來越好",
+  "好好保護我的小寶貝"
+];
+const NOTE=`真的很謝謝你，讓你這麼辛苦。明年我會更成長的，總不能都靠你一個人努力。好好溝通，牽手往下走唄唄`;
+// ↑↑↑ 要改內容就改這裡 ↑↑↑
+$('paper').textContent=LETTER;$('note').textContent=NOTE;
+$('gl').replaceChildren(...GOALS.map(g=>{const l=document.createElement('li');l.textContent=g;return l}));
 let was=null;
 function tick(){
   const n=now(),left=START-n,past=left<=0;
@@ -140,7 +150,7 @@ const any=()=>W>760?burst(W*(.46+Math.random()*.48),H*(.12+Math.random()*.34)):b
 function show(n){for(let i=0;i<n;i++)setTimeout(any,i*380)}
 c.onclick=e=>{const r=c.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)};
 const ro=new ResizeObserver(size);ro.observe(c);size();
-load();tick();setInterval(tick,1000);addEventListener('hashchange',load);
+tick();setInterval(tick,1000);
 $('go').onclick=()=>$('letter').scrollIntoView({behavior:calm?'auto':'smooth'});
 $('env').onclick=()=>{$('env').hidden=true;$('paper').hidden=false;$('paper').focus({preventScroll:true})};
 if(!calm){show(4);setInterval(()=>{if(!document.hidden&&scrollY<H*.7)any()},2600)}
